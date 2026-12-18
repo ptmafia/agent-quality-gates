@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pt-py-quality"
+version = "0.1.0"
+description = "Ptmind Agentic Coding Python 机械质量门禁包（Ruff + Pyright strict + 自定义 AST 防 Slop + Pydantic 契约 + Agent 熔断）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+pt-py-verify = "pt_py_quality.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "py-quality/src"}
+
+[tool.setuptools.packages.find]
+where = ["py-quality/src"]
+
+[tool.setuptools.package-data]
+pt_py_quality = ["configs/*.toml", "configs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["py-quality/tests"]

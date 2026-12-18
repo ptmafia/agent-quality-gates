@@ -1,0 +1,35 @@
+{
+  "name": "@ptmind/ts-quality",
+  "version": "0.1.0",
+  "description": "Ptmind Agentic Coding TypeScript 机械质量门禁包（严格 TS + ESLint AST 防 Slop 护栏 + Zod 契约 + Agent 熔断）",
+  "type": "module",
+  "exports": {
+    "./eslint": "./ts-quality/src/eslint-preset.mjs",
+    "./plugin": "./ts-quality/src/plugin-slop.mjs",
+    "./tsconfig": "./ts-quality/tsconfig.base.json",
+    "./runtime/zod-contract": "./ts-quality/src/runtime/zod-contract.ts",
+    "./runtime/agent-guard": "./ts-quality/src/runtime/agent-guard.ts"
+  },
+  "bin": {
+    "pt-ts-verify": "./ts-quality/bin/ts-verify.mjs"
+  },
+  "files": [
+    "ts-quality"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:ts": "vitest run",
+    "demo:ts:bad": "node ./ts-quality/bin/ts-verify.mjs --cwd ./examples/ts-slop-demo --skip-tsc src/ui/bad-dashboard.ts",
+    "demo:ts:good": "node ./ts-quality/bin/ts-verify.mjs --cwd ./examples/ts-slop-demo --skip-tsc src/ui/good-dashboard.ts src/api/task-handler.ts"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.24.0",
+    "eslint": "^9.24.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.30.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.1.0"
+  }
+}
